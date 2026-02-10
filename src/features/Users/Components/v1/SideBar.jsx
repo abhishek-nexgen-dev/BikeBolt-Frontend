@@ -39,7 +39,7 @@ const SideBar = () => {
 	};
 
 	return (
-		<aside className="relative w-full max-w-[400px] m-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl flex flex-col gap-8">
+		<aside className="relative w-full max-w-[400px] m-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-xl hidden lg:flex flex-col gap-8">
 
 			{/* Header */}
 			<header className="flex flex-col gap-3">

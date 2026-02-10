@@ -83,10 +83,10 @@ const ProductPage = () => {
   return (
     <div className='flex'>
         <SideBar />
-        <div className="w-[70%]  mt-[3vh] p-6">
+        <div className="w-full lg:w-[70%]  mt-[3vh] p-6">
             <h1 className="text-2xl font-bold mb-8 ">Product Page</h1>
 
-            <div className="grid grid-cols-3 gap-6 ">
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-12 md:gap-6 ">
                 {productCatalog.map((product) => (
                     <ProductCard
                         key={product.id}
