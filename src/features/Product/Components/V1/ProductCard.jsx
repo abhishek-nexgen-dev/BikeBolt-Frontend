@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 
 
 const formatCurrency = (value) =>
@@ -27,7 +28,7 @@ const ProductCard = ({
   const finalPrice = hasDiscount ? discountPrice : originalPrice
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_60px_-45px_rgba(15,23,42,0.35)] transition hover:-translate-y-1.5 hover:shadow-[0_26px_80px_-50px_rgba(15,23,42,0.4)]">
+    <Link to={'/product/'+ id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_18px_60px_-45px_rgba(15,23,42,0.35)] transition hover:-translate-y-1.5 hover:shadow-[0_26px_80px_-50px_rgba(15,23,42,0.4)]">
       <div className="relative overflow-hidden">
         <img
           alt={imageAlt || name}
@@ -95,7 +96,7 @@ const ProductCard = ({
           </button>
         </footer>
       </div>
-    </article>
+    </Link>
   )
 }
 

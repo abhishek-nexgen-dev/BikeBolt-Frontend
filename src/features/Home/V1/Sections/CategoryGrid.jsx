@@ -62,7 +62,8 @@ const CategoryGrid = ({ Product = [], Title }) => {
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {Product.map((item, index) => (
-            <div
+            <Link
+              to={`/product/category/${item.Category_Title}`}
               key={index}
               className="min-w-[260px] md:min-w-[300px] bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition cursor-pointer"
             >
@@ -91,7 +92,7 @@ const CategoryGrid = ({ Product = [], Title }) => {
                   {item.Category_Description || "High quality bike component"}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
