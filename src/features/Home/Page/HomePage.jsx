@@ -72,9 +72,11 @@ export const HomePage = () => {
    
 
  
-   <CategoryGrid Product={Product}/>
+   <CategoryGrid Product={Product} Title={"Bike And Clutch"}/>
 
+ <CategoryGrid Product={Product} Title={"Engine and Electronic"}/>
 
+ <CategoryGrid Product={Product} Title={"Suspension and Brakes"}/>
 
    </>
   )

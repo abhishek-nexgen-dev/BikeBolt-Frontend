@@ -17,6 +17,7 @@ const actionIcons = [
 
 function NavBar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [isLogin , setIsLogin] = useState(false)
 
   const announcement = useMemo(
     () => ({
@@ -29,8 +30,8 @@ function NavBar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur border-b border-slate-200">
       
-      {/* ---------- ANNOUNCEMENT BAR ---------- */}
-      <div className="bg-gradient-to-r from-rose-500 to-indigo-500 text-white">
+ 
+      <div className="bg-[#e11d48] text-white">
         <div className="mx-auto max-w-7xl px-4 py-2 flex items-center justify-between text-sm">
           <p className="truncate font-medium">{announcement.message}</p>
           <NavLink
@@ -60,34 +61,31 @@ function NavBar() {
           </div>
         </NavLink>
 
-        {/* ===== PART 2: NAV LINKS ===== */}
-        <nav className="hidden md:flex flex-1 justify-center">
-          <ul className="flex items-center gap-6 text-sm font-medium text-slate-700">
-            {navLinks.map(({ label, href, badge }) => (
-              <li key={label}>
-                <NavLink
-                  to={href}
-                  className="relative px-3 py-2 rounded-full hover:bg-slate-100 transition"
-                >
-                  {label}
-                  {badge && (
-                    <span className="ml-2 rounded-full bg-rose-500 px-2 py-0.5 text-xs text-white">
-                      {badge}
-                    </span>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* ===== PART 2: SEARCH INPUT ===== */}
+        <div className="hidden md:flex flex-1 justify-center">
+          <div className="relative w-[80%]">
+            <input
+              type="text"
+              placeholder="Search products..."
+              className="w-full px-4 py-2 pl-10 pr-4 rounded-full border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:border-transparent"
+            />
+            <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+              <svg className="size-5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+            </div>
+          </div>
+        </div>
 
         {/* ===== PART 3: ICONS ===== */}
         <div className="flex items-center gap-2">
-          {actionIcons.map(({ name, href, icon: Icon, badge }) => (
+          {isLogin  ? (
+            actionIcons.map(({ name, href, icon: Icon, badge }) => (
             <NavLink
               key={name}
               to={href}
-              className="relative size-10 rounded-full flex items-center justify-center hover:bg-slate-100 transition"
+              className="relative size-10 rounded-full flex items-center justify-center hover:bg-rose-50 hover:text-rose-500 transition"
             >
               <Icon />
               {badge && (
@@ -96,7 +94,15 @@ function NavBar() {
                 </span>
               )}
             </NavLink>
-          ))}
+          ))):(
+            <NavLink
+              to="/login"
+              className=" rounded-full px-4 py-2 bg-gradient-to-r from-rose-500 to-indigo-500 text-white flex items-center justify-center font-bold hover:from-rose-600 hover:to-indigo-600 transition"
+            >
+              Login
+            </NavLink>
+          )}
+        
 
           {/* Mobile Toggle */}
           <button
@@ -130,14 +136,23 @@ function NavBar() {
 export default NavBar
 
 /* ---------- ICONS ---------- */
-function UserIcon() {
+function SearchIcon() {
   return (
     <svg className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-      <circle cx="12" cy="8" r="4" />
-      <path d="M16 20v-2a4 4 0 0 0-8 0v2" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.35-4.35" />
     </svg>
   )
 }
+
+function UserIcon() { 
+  return (
+    <svg className="size-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+      <path d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 0 12 21a8.966 8.966 0 0 0-5.982-2.275" />
+    </svg>
+  )
+}
+
 
 function HeartIcon() {
   return (
